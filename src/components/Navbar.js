@@ -27,9 +27,18 @@ export default function Navbar() {
             📝 Senescyt
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/simulador" className={linkClass('/simulador')}>
-              Simulador
-            </Link>
+            {session ? (
+              <Link href="/simulador" className={linkClass('/simulador')}>
+                Simulador
+              </Link>
+            ) : (
+              <button
+                onClick={() => signIn('google', { callbackUrl: '/simulador' })}
+                className={linkClass('/simulador')}
+              >
+                Simulador
+              </button>
+            )}
             {session && (
               <>
                 <Link href="/dashboard" className={linkClass('/dashboard')}>

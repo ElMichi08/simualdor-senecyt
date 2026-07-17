@@ -4,7 +4,7 @@ import { signIn } from 'next-auth/react'
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
       <div className="bg-white p-10 rounded-2xl shadow-xl max-w-md w-full text-center">
         <div className="text-5xl mb-4">📝</div>
         <h1 className="text-3xl font-bold text-gray-900 mb-2">
