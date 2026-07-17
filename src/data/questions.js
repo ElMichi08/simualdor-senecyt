@@ -25,28 +25,28 @@ const questionBank = [
     explanation: 'Hórrido significa horroroso, muy feo o desagradable. Su antónimo es agradable.'
   },
   {
-    id: 7,
+    id: 4,
     category: 'Razonamiento Verbal',
-    question: 'Identifique la palabra que NO pertenece al mismo campo semántico:',
+    question: 'Identifique la palabra que NO pertenece al mismo campo semántico: Martillo, Destornillador, Taladro, Bisturí',
     options: ['Martillo', 'Destornillador', 'Taladro', 'Bisturí'],
     correctAnswer: 'Bisturí',
-    explanation: 'Martillo, destornillador y taladro son herramientas de construcción. Bisturí es una herramienta quirúrgica.'
+    explanation: 'Martillo, destornillador y taladro son herramientas de construcción/bricolaje. Bisturí es un instrumento quirúrgico.'
   },
   {
-    id: 8,
+    id: 5,
     category: 'Razonamiento Verbal',
-    question: 'Complete la oración: "___ estudies más, no aprobarás el examen".',
+    question: 'Complete la oración escogiendo el conector correcto: "___ estudies más, no aprobarás el examen".',
     options: ['Si', 'A menos que', 'Aunque', 'Porque'],
     correctAnswer: 'A menos que',
-    explanation: '"A menos que" introduce una condición necesaria. La frase significa que estudiar es condición indispensable para aprobar.'
+    explanation: '"A menos que" introduce una condición necesaria y obligatoria para que ocurra algo.'
   },
   {
-    id: 9,
+    id: 6,
     category: 'Razonamiento Verbal',
-    question: '¿Cuál de las siguientes opciones es un refrán popular?',
-    options: ['El saber no ocupa lugar', 'La suma de los ángulos es 180', 'El agua hierve a 100 grados', 'La Tierra es redonda'],
+    question: 'Seleccione la opción que contiene un refrán popular:',
+    options: ['El saber no ocupa lugar', 'La suma de los ángulos es 180°', 'El agua hierve a 100 °C', 'La Tierra orbita al Sol'],
     correctAnswer: 'El saber no ocupa lugar',
-    explanation: '"El saber no ocupa lugar" es un refrán que significa que el conocimiento siempre es valioso y no estorba.'
+    explanation: '"El saber no ocupa lugar" es un refrán que significa que adquirir conocimiento siempre es beneficioso.'
   },
   {
     id: 10,
@@ -219,7 +219,32 @@ const questionBank = [
     explanation: 'La secuencia multiplica por 2 cada término: ×2, ×2, ×2. 40 × 2 = 80.'
   },
 
-  // ==================== RAZONAMIENTO ABSTRACTO (13) ====================
+  {
+    id: 47,
+    category: 'Razonamiento Lógico',
+    question: 'Un padre tiene 35 años y su hijo 5. ¿Dentro de cuántos años la edad del padre será el triple que la del hijo?',
+    options: ['5 años', '8 años', '10 años', '12 años'],
+    correctAnswer: '10 años',
+    explanation: '35 + x = 3(5 + x) → 35 + x = 15 + 3x → 20 = 2x → x = 10 años.'
+  },
+  {
+    id: 48,
+    category: 'Razonamiento Lógico',
+    question: '¿Qué número continúa? 3, 9, 27, 81, ___',
+    options: ['162', '189', '216', '243'],
+    correctAnswer: '243',
+    explanation: 'Cada término se multiplica por 3: ×3, ×3, ×3. 81 × 3 = 243.'
+  },
+  {
+    id: 49,
+    category: 'Razonamiento Lógico',
+    question: 'Un auto recorre 120 km en 2 horas. ¿Cuántos km recorrerá en 5 horas a la misma velocidad?',
+    options: ['240 km', '280 km', '300 km', '360 km'],
+    correctAnswer: '300 km',
+    explanation: 'Velocidad = 120/2 = 60 km/h. En 5 horas: 60 × 5 = 300 km.'
+  },
+
+  // ==================== RAZONAMIENTO ABSTRACTO (14) ====================
   {
     id: 31,
     category: 'Razonamiento Abstracto',
