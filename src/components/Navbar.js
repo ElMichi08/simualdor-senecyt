@@ -3,6 +3,9 @@
 import Link from 'next/link'
 import { useSession, signIn, signOut } from 'next-auth/react'
 import { usePathname } from 'next/navigation'
+import { GraduationCap } from 'lucide-react'
+import Avatar from '@/components/ui/Avatar'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 export default function Navbar() {
   const { data: session } = useSession()
@@ -13,18 +16,19 @@ export default function Navbar() {
   }
 
   const linkClass = (href) =>
-    `text-sm font-medium transition-colors ${
+    `text-sm font-medium transition-colors border-b-2 pb-4 -mb-4 ${
       pathname === href
-        ? 'text-blue-600 border-b-2 border-blue-600'
-        : 'text-gray-600 hover:text-blue-600'
+        ? 'text-accent border-accent'
+        : 'text-text-secondary border-transparent hover:text-text-primary'
     }`
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-200">
+    <nav className="bg-surface border-b border-border">
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link href="/" className="text-lg font-bold text-blue-800">
-            📝 Senescyt
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-text-primary">
+            <GraduationCap className="text-accent" size={22} />
+            Senescyt
           </Link>
           <div className="flex items-center gap-4">
             {session ? (
@@ -53,19 +57,16 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           {session ? (
             <>
-              <span className="text-sm text-gray-500 hidden sm:block">
+              <span className="text-sm text-text-secondary hidden sm:block">
                 {session.user.name}
               </span>
-              <img
-                src={session.user.image}
-                alt=""
-                className="w-7 h-7 rounded-full"
-              />
+              <Avatar src={session.user.image} name={session.user.name} size={28} />
               <button
                 onClick={() => signOut()}
-                className="text-xs text-gray-500 hover:text-red-600 transition-colors"
+                className="text-xs text-text-secondary hover:text-error transition-colors"
               >
                 Salir
               </button>
@@ -73,7 +74,7 @@ export default function Navbar() {
           ) : (
             <button
               onClick={() => signIn('google', { callbackUrl: '/simulador' })}
-              className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-1.5 px-4 rounded transition"
+              className="bg-accent hover:bg-accent-hover text-white text-sm font-medium py-1.5 px-4 rounded-lg transition-colors"
             >
               Iniciar sesión
             </button>

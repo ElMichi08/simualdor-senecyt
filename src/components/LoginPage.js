@@ -1,22 +1,24 @@
 'use client'
 
 import { signIn } from 'next-auth/react'
+import { GraduationCap } from 'lucide-react'
+import Card from '@/components/ui/Card'
 
 export default function LoginPage() {
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <div className="bg-white p-10 rounded-2xl shadow-xl max-w-md w-full text-center">
-        <div className="text-5xl mb-4">📝</div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center bg-bg p-4">
+      <Card className="p-10 max-w-md w-full text-center">
+        <GraduationCap className="text-accent mx-auto mb-4" size={44} strokeWidth={1.5} />
+        <h1 className="text-3xl font-bold text-text-primary mb-2">
           Simulador Senescyt
         </h1>
-        <p className="text-gray-500 mb-8">
+        <p className="text-text-secondary mb-8">
           Inicia sesión con Google para acceder al simulador de 40 preguntas.
         </p>
 
         <button
           onClick={() => signIn('google', { callbackUrl: '/simulador' })}
-          className="w-full bg-white border-2 border-gray-200 hover:border-blue-300 hover:bg-blue-50 text-gray-700 font-medium py-3 px-4 rounded-xl transition flex items-center justify-center gap-3 shadow-sm"
+          className="w-full bg-surface border border-border hover:bg-bg text-text-primary font-medium py-3 px-4 rounded-xl transition-colors flex items-center justify-center gap-3"
         >
           <svg className="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/>
@@ -27,10 +29,10 @@ export default function LoginPage() {
           Iniciar sesión con Google
         </button>
 
-        <p className="text-xs text-gray-400 mt-6">
+        <p className="text-xs text-text-secondary/70 mt-6">
           Tus datos se usan solo para guardar tu progreso.
         </p>
-      </div>
+      </Card>
     </div>
   )
 }

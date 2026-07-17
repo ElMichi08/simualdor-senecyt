@@ -8,7 +8,7 @@ export default async function SimuladorPage() {
   if (!session?.user?.id) redirect('/')
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-bg">
       <SenescytSimulator userId={session.user.id} />
     </div>
   )
