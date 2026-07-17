@@ -1,6 +1,7 @@
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import SessionProvider from '@/components/SessionProvider'
+import Navbar from '@/components/Navbar'
 import './globals.css'
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default async function RootLayout({ children }) {
     <html lang="es">
       <body>
         <SessionProvider session={session}>
+          <Navbar />
           {children}
         </SessionProvider>
       </body>

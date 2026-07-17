@@ -2,74 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-
-const questionBank = [
-  {
-    id: 1,
-    category: 'Razonamiento Verbal',
-    question:
-      'Seleccione el sinónimo de la palabra en mayúsculas: El presidente dio un discurso muy ELOCUENTE.',
-    options: ['Confuso', 'Persuasivo', 'Aburrido', 'Breve'],
-    correctAnswer: 'Persuasivo',
-    explanation:
-      'Elocuente significa que tiene la capacidad de hablar o escribir de modo eficaz para deleitar, conmover o persuadir.',
-  },
-  {
-    id: 2,
-    category: 'Razonamiento Verbal',
-    question:
-      'Seleccione el par que tenga una relación análoga a: CIRUJANO es a BISTURÍ como...',
-    options: [
-      'Carpintero es a Serrucho',
-      'Médico es a Hospital',
-      'Policía es a Uniforme',
-      'Profesor es a Escuela',
-    ],
-    correctAnswer: 'Carpintero es a Serrucho',
-    explanation:
-      'La relación es "Profesional : Herramienta principal de trabajo". El carpintero usa el serrucho como el cirujano usa el bisturí.',
-  },
-  {
-    id: 3,
-    category: 'Razonamiento Lógico',
-    question:
-      'Complete la siguiente sucesión numérica: 3, 6, 11, 18, 27, ___',
-    options: ['34', '36', '38', '40'],
-    correctAnswer: '38',
-    explanation:
-      'La diferencia entre los números va aumentando en números impares: +3 (6), +5 (11), +7 (18), +9 (27). La siguiente diferencia es +11. 27 + 11 = 38.',
-  },
-  {
-    id: 4,
-    category: 'Razonamiento Lógico',
-    question:
-      'Si 4 obreros construyen un muro en 6 días, ¿cuántos días tardarán 3 obreros en construir el mismo muro?',
-    options: ['4.5 días', '8 días', '7 días', '9 días'],
-    correctAnswer: '8 días',
-    explanation:
-      'Es una regla de tres inversa. A menos obreros, más días. (4 obreros * 6 días) / 3 obreros = 24 / 3 = 8 días.',
-  },
-  {
-    id: 5,
-    category: 'Razonamiento Abstracto',
-    question:
-      'Imagina un reloj analógico. Si la aguja de los minutos gira 90 grados en sentido horario desde las 12, y la de las horas avanza proporcionalmente, ¿qué hora aproximada es?',
-    options: ['12:15', '3:00', '12:30', '1:15'],
-    correctAnswer: '12:15',
-    explanation:
-      'Un giro de 90 grados de la aguja de los minutos representa un cuarto de hora (15 minutos). Por tanto, la hora es 12:15.',
-  },
-  {
-    id: 6,
-    category: 'Razonamiento Abstracto',
-    question:
-      'Si rotamos mentalmente la letra "p" minúscula 180 grados sobre su propio eje central, ¿qué letra obtenemos?',
-    options: ['b', 'q', 'd', 'p'],
-    correctAnswer: 'd',
-    explanation:
-      'Al rotar la "p" 180 grados, el círculo que estaba arriba a la derecha pasa a estar abajo a la izquierda, formando la letra "d".',
-  },
-]
+import questionBank from '@/data/questions'
 
 export default function SenescytSimulator({ userId }) {
   const router = useRouter()
