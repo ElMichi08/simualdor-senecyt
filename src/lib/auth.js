@@ -12,8 +12,8 @@ export const authOptions = {
     }),
   ],
   callbacks: {
-    session({ session, token }) {
-      session.user.id = token.sub
+    session({ session, user }) {
+      session.user.id = user.id
       return session
     },
   },
