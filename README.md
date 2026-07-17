@@ -84,12 +84,7 @@ NEXTAUTH_URL=http://localhost:3000
 
 ### Base de datos
 
-El proyecto usa Neon PostgreSQL (serverless). Para desarrollo local:
-
-```bash
-# Usar Neon (recomendado) — ya configurado via Vercel
-# O crear base de datos local y cambiar DATABASE_URL en .env
-```
+El proyecto usa Neon PostgreSQL (serverless). Prisma lee la conexión desde `POSTGRES_PRISMA_URL` (ver `prisma/schema.prisma`) — agrégala a tu `.env.local` con la connection string pooled de tu proyecto Neon.
 
 ## 📁 Estructura del proyecto
 
@@ -132,13 +127,7 @@ Cada intento selecciona **40 preguntas aleatorias** del banco.
 
 ## 🚢 Deploy
 
-El proyecto está desplegado en Vercel. Para hacer deploy de cambios:
-
-```bash
-vercel --prod
-```
-
-O conectar el repositorio de GitHub directamente desde el [dashboard de Vercel](https://vercel.com/).
+El proyecto está desplegado en Vercel y conectado a este repositorio de GitHub: cada push a `main` dispara un deploy automático a producción. No hace falta usar la CLI de Vercel para desplegar cambios.
 
 ---
 
